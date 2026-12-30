@@ -1,0 +1,17 @@
+name: TRACE browser checks
+on:
+  workflow_dispatch:
+  push:
+    paths: ['index.html', '.github/workflows/check.yml','check.py']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install playwright
+          python -m playwright install chromium
+          python -m http.server 8080 &
+          python check.py
