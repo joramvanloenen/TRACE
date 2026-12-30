@@ -1,12 +1,18 @@
 <!doctype html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><title>TRACE · Nederlandse vermissingen</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f4f4ef;color:#192f34;font:15px/1.5 system-ui}header,nav,.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header{background:#102e33;color:white;padding:18px 5%}header strong{letter-spacing:5px;font-size:21px}header a{color:#bcf4de;margin-left:auto}main{display:grid;grid-template-columns:270px 1fr;gap:4vw;max-width:1390px;padding:38px 5%;margin:auto}aside,article,section{min-width:0}small,label{display:block;color:#546c6e;font-size:13px}b,time{font:600 12px monospace;letter-spacing:1px;color:#0c7267;text-transform:uppercase}input,button,textarea,select{font:inherit;color:inherit;background:white;border:1px solid #cdd7d4;border-radius:7px;padding:10px;max-width:100%}input,textarea{width:100%;margin:7px 0}button{cursor:pointer}button:hover,a:hover{color:#b34a22}a{color:#09695e;text-underline-offset:4px}aside button{display:block;text-align:left;width:100%;margin:8px 0;padding:16px;font-weight:650}aside small{font-weight:400;margin-top:5px}button.active{background:#144749;color:white}button.active small{color:#c4e6df}h1{font:normal clamp(34px,4vw,60px)/1.08 Georgia;margin:12px 0;letter-spacing:-1.5px}h2{font-size:19px;margin:0 0 15px}nav{margin:24px 0;gap:3px;border-bottom:1px solid #cad4d0}nav button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;font-weight:600}nav .on{border-color:#087a69;color:#07695e}.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:18px}section{padding:22px;border-radius:12px;background:white;border:1px solid #dde3de;margin-bottom:16px}p{margin:8px 0 15px}.event{border-left:2px solid #b5d8ce;padding:0 0 22px 20px;position:relative}.event:before{content:'';position:absolute;left:-6px;top:6px;border-radius:100%;background:#108372;width:10px;height:10px}.event:last-child{padding-bottom:0}.event a,aside a{font-size:13px}.hint{background:#fff1d9;border-color:#ecdab5}.hint b{color:#925016}iframe{width:100%;height:220px;border:none;border-radius:7px}.links a{display:block;border-top:1px solid #ddd;padding:12px 0}footer{margin-top:22px;color:#55696a;font-size:13px}textarea{min-height:180px}.row label{flex:1;min-width:135px}#list{margin-bottom:20px}
-@media(max-width:950px){.grid{display:block}main{grid-template-columns:220px 1fr}}@media(max-width:690px){main{display:block;padding:18px 4%}aside{margin-bottom:24px}#list{display:flex;overflow:auto;gap:6px;margin:0}aside button{min-width:180px;padding:10px}header span{display:none}header a{font-size:12px}nav button{padding:9px 6px;font-size:14px}section{padding:16px}}
+*{box-sizing:border-box}body{margin:0;color:#142d37;background:#f2f5f6;font:15px/1.55 system-ui,sans-serif;--accent:#006c62;--line:#dbe3e6;--muted:#526773}
+header,.row,nav,.between,.brand{display:flex;align-items:center;gap:14px}header,.between{justify-content:space-between}header{background:#102934;color:white;padding:16px max(4%,calc((100% - 1410px)/2))}strong{font-size:21px;letter-spacing:5px}header span{font-size:13px;border-left:1px solid #48616a;padding-left:17px;color:#c7d7dc}header a{color:#b4eddf}a{font-weight:600;text-decoration:none;color:var(--accent);font-size:14px}a:hover{text-decoration:underline;text-underline-offset:4px}main{display:grid;grid-template-columns:252px minmax(0,1fr);max-width:1530px;margin:auto;padding:32px 4%;gap:3vw}article,section,.grid>*{min-width:0}small,footer{display:block;color:var(--muted);font-size:13px}b,time,.tag{font:600 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1px;color:var(--accent)}input,textarea,button{font:inherit;color:inherit;border:1px solid #cedbdd;border-radius:8px;background:white;padding:11px;max-width:100%}input,textarea{width:100%;margin:6px 0 14px;font-size:16px}button,summary{cursor:pointer;font-weight:600}button:hover,summary:hover{color:var(--accent);background:#e8f4f1}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #db8836;outline-offset:2px}
+aside h2{margin:0}aside input{margin:17px 0;font-size:14px}aside button{display:block;text-align:left;width:100%;padding:16px 14px;margin-bottom:8px;border-color:transparent;background:transparent}aside button small{font-weight:400;margin-top:3px}aside button.active{background:#d9eeea;color:#07584f;box-shadow:inset 4px 0 #008373}aside button.active:after{content:'›';float:right;margin-top:-47px;font-size:24px}aside button small:last-child{font:12px monospace;margin-top:8px}aside details{margin-top:24px;border-top:1px solid #d2dddf;padding-top:16px;font-size:13px;color:var(--muted)}#switch{display:none}
+#title{position:relative;overflow:hidden;padding:28px 32px;border-radius:15px;background:#153b48;color:white;isolation:isolate}#title svg{position:absolute;right:0;top:0;height:100%;width:48%;z-index:-1;opacity:.46}#title b{color:#99e6d5}h1{font-size:clamp(34px,4vw,56px);line-height:1.08;letter-spacing:-.045em;margin:12px 0 24px}#title a,.primary{display:inline-block;background:#a6efdb;color:#123b40;border-radius:7px;padding:10px 15px;font-weight:650}#title .row{gap:4vw}#title small{color:#c6dce1;margin-bottom:2px}#title .row div{font-weight:600}nav{gap:25px;border-bottom:1px solid #cbd9dc;margin:10px 0 24px}nav button{background:transparent;font-size:15px;border:none;padding:14px 2px;color:var(--muted);border-radius:0;border-bottom:3px solid transparent}nav .on{color:var(--accent);border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:20px;align-items:start}section{border:1px solid var(--line);border-radius:13px;background:white;padding:24px;margin-bottom:16px}h2{font-size:20px;letter-spacing:-.5px;margin:0 0 14px}h3{font-size:16px;margin:4px 0}p{margin:6px 0 14px}section p{color:#354e59}section>:last-child{margin-bottom:0}.event{padding:0 0 26px 23px;border-left:2px solid #dae7e6;position:relative;margin-left:5px}.event:last-child{padding-bottom:0;border-color:transparent}.event:before{content:'';position:absolute;left:-6px;top:5px;width:10px;height:10px;background:#118577;box-shadow:0 0 0 4px white;border-radius:50%}.event p{margin-bottom:7px}.event a{font-size:13px}.event:first-of-type{margin-top:22px}.hint{background:#fff8e9;border-color:#efdfbf}.hint b{color:#885112}.hint h3{margin:10px 0}.primary{border:0;background:#006e63;color:white;margin-top:12px}.primary:hover{color:white;background:#114947}summary{padding:9px 0}iframe{width:100%;border:0;height:240px;border-radius:9px}.row{flex-wrap:wrap}.row label{flex:1;min-width:145px;font-size:14px;font-weight:600}.links a{display:block;border-top:1px solid var(--line);padding:13px 0;font-size:15px}.links small{font-weight:400;margin-top:3px}output{display:block;overflow-wrap:anywhere;background:#eef5f4;padding:12px;margin:8px 0 16px;font:14px/1.6 monospace}textarea{min-height:240px}footer{margin-top:15px;max-width:84ch}#panel{overflow-wrap:anywhere}
+@media(max-width:1100px){main{grid-template-columns:218px minmax(0,1fr);padding:24px 3%}.grid{grid-template-columns:1fr}#title,section{padding:20px}.grid{gap:0}}
+@media(max-width:780px){main{display:block;padding:14px}header{padding:13px 16px}header span,aside>div,aside details{display:none}#switch{display:flex;width:100%;justify-content:space-between;margin-bottom:12px}aside.open>div,aside.open details{display:block}aside.open{padding-bottom:18px}aside input{margin:9px 0}aside button{padding:10px}#title{padding:18px}#title .between{display:block}#title a{display:block;text-align:center;margin-top:17px}#title .row{gap:10px 24px;font-size:14px}#title svg{width:75%;opacity:.25}h1{margin-bottom:16px}nav{justify-content:space-between;gap:0;margin:3px 0 15px}nav button{font-size:14px;padding:12px 3px}section{padding:17px}header a{font-size:13px}strong{font-size:18px}.brand{gap:7px}.row{gap:4px 12px}}
 </style>
-<header><svg width="35" height="35" viewBox="0 0 40 40" fill="none" stroke="#80e9c7" stroke-width="3"><circle cx="20" cy="20" r="15" stroke-dasharray="17 6.56"/><path d="M20 0v12M20 28v12M0 20h12M28 20h12"/><circle cx="20" cy="20" r="3"/></svg><strong>TRACE</strong><span>Historische vermissingen</span><a href="https://www.politie.nl/vermist" target="_blank" rel="noopener">Alle politiezaken ↗</a></header>
-<main><aside><b>Dossiers / 03</b><input type="search" id="search" placeholder="Naam, plaats of jaar" aria-label="Zoek dossier"><div id="list"></div><small>Handmatige selectie · 10+ jaar<br>Broncontrole 30 december 2026</small></aside>
-<article><div id="title"></div><nav id="tabs"></nav><div id="panel"></div><footer>TRACE is onafhankelijk. Controleer altijd de actuele politieoproep. Deel aanwijzingen rechtstreeks met de politie. Benader geen betrokkenen en publiceer geen vermoedens.</footer></article></main>
+<header><div class="brand"><svg width="35" height="35" viewBox="0 0 40 40" fill="none" stroke="#80e9c7" stroke-width="3"><circle cx="20" cy="20" r="15" stroke-dasharray="17 6.56"/><path d="M20 0v12M20 28v12M0 20h12M28 20h12"/><circle cx="20" cy="20" r="3"/></svg><strong>TRACE</strong><span>Onderzoek naar historische vermissingen</span></div><a href="https://www.politie.nl/vermist" target="_blank" rel="noopener">Politieregister ↗</a></header>
+<main><aside id="side"><button id="switch" aria-expanded="false" aria-controls="picker">Wissel dossier <span>⌄</span></button><div id="picker"><div class="between"><h2>Dossiers</h2><b id="count"></b></div><input id="search" type="search" placeholder="Naam, plaats, jaar of nr." aria-label="Zoek dossier"><div id="list"></div></div><details><summary>Over deze selectie</summary><p>TRACE is onafhankelijk. Deze handmatig gekozen dossiers komen uit het Nederlandse politieregister. De informatie wordt niet automatisch bijgewerkt.</p>Broncontrole · 30 december 2026</details></aside>
+<article><div id="title"></div><nav id="tabs" aria-label="Dossier"></nav><div id="panel"></div><footer>Controleer de actuele politieoproep voordat je informatie gebruikt. Deel tips alleen met de politie. Benader geen betrokkenen en publiceer geen vermoedens.</footer></article></main>
 <script>
+
 const police='https://www.politie.nl/',cases=[
 {name:'Tanja Groen',town:'Maastricht',date:'1993-08-31',path:'1993/augustus/05240600',xy:[5.69,50.85],fact:'Tanja verdween rond middernacht toen ze vanuit Maastricht naar Gronsveld fietste.',events:[
 ['2021','Na een nieuwe campagne kreeg de politie ongeveer duizend tips. Binnen het jaar kwam er geen doorbraak.','Politie en OM',police+'nieuws/2026/mei/11/10-politie-en-openbaar-ministerie-ronden-onderzoek-vermiste-studente-tanja-groen-af.html'],
@@ -24,33 +30,57 @@ function list(){
  if(!(x.name+' '+x.town+' '+x.date+' '+x.path).toLowerCase().includes(q))return
  const el=document.createElement('button')
  el.className=x===c?'active':''
- el.innerHTML=x.name+'<small>'+x.town+' · '+x.date.slice(0,4)+'</small>'
- el.onclick=()=>{location.hash=x.path.split('/').pop();if(x===c)render(0)}
+ el.innerHTML=x.name+'<small>'+x.town+'</small><small>'+fmt(x.date)+'</small>'
+ el.setAttribute('aria-pressed',String(x===c))
+ el.onclick=()=>{toggle(false);location.hash=x.path.split('/').pop();if(x===c)render(0);window.scrollTo(0,0)}
  $('list').append(el)
  })
- if(!$('list').childElementCount)$('list').textContent='Geen dossier in deze selectie.'
+ $('count').textContent=$('list').childElementCount+' / '+cases.length
+ if(!$('list').childElementCount)$('list').textContent='Geen resultaat. Probeer een andere naam of plaats.'
 }
+function toggle(open){
+ $('side').classList.toggle('open',open)
+ $('switch').setAttribute('aria-expanded',open)
+ $('switch').innerHTML=open?'Sluit selectie <span>×</span>':'Wissel dossier <span>⌄</span>'
+}
+$('switch').onclick=()=>toggle(!$('side').classList.contains('open'))
+const settings={}
+const labels=[
+ ['Limburg','Nieuwe campagne','Onderzoek afgerond','Welke nacht zoek je?','Zoek naar beelden van het studentenfeest of de omgeving van Gronsveld.'],
+ ['Drenthe','Dossier opnieuw bekeken','','Welke foto zie je?','Zoek naar lokale televisiebeelden of dorpsfilms uit januari 1992.'],
+ ['Noord-Brabant','Zoekactie zonder relevante vondsten','','Hoe liep de zoekactie af?','Zoek naar dorpsfoto’s en regionale kranten rond het weekend van de verdwijning.']
+]
+let info
 function select(){
  c=cases.find(x=>x.path.split('/').pop()===location.hash.slice(1))||cases[0]
  id=c.path.split('/').pop();url=police+'vermist/vermiste-volwassenen/'+c.path
- $('title').innerHTML='<b>Zaak '+id+'</b><h1>'+c.name+'</h1>'+c.town+' &nbsp; · &nbsp; '+fmt(c.date)+' &nbsp; · &nbsp; '+link(url,'Tip via politie')
+ info=labels[cases.indexOf(c)]
+ document.title=c.name+' · TRACE'
+ const contours=Array.from({length:34},(_,i)=>'<path transform="translate('+i*9+' '+(-i*3)+')" d="M-50 -40 Q235 14 95 120 T240 375"/>').join('')
+ $('title').innerHTML='<svg aria-hidden="true" viewBox="0 0 450 250" preserveAspectRatio="xMaxYMid slice" stroke="#61b2ac" fill="none">'+contours+'</svg><b>Zaaknummer · '+id+'</b><h1>'+c.name+'</h1><div class="between"><div class="row"><div><small>Vermist sinds</small>'+fmt(c.date)+'</div><div><small>Vermist uit</small>'+c.town+', '+info[0]+'</div></div>'+link(url,'Tip melden bij politie')+'</div>'
  list();render(0)
 }
 function render(n){
  tab=n
- $('tabs').innerHTML=['Overzicht','Archief zoeken','Notities'].map((s,i)=>'<button class="'+(i===n?'on':'')+'">'+s+'</button>').join('')
- Array.from($('tabs').children).forEach((el,i)=>el.onclick=()=>render(i))
+ $('tabs').innerHTML=['Overzicht','Archief zoeken','Mijn notities'].map((s,i)=>'<button aria-pressed="'+(i===n)+'" class="'+(i===n?'on':'')+'">'+s+'</button>').join('')
+ Array.from($('tabs').children).forEach((el,i)=>el.onclick=()=>{render(i);$('tabs').children[i].focus({preventScroll:true})})
  const p=$('panel'),[x,y]=c.xy
  if(!n){
  const rows=[[fmt(c.date),c.fact,'Politie · persoonskaart',url],...c.events]
- p.innerHTML='<div class="grid"><div><section><h2>Tijdlijn & bronnen</h2>'+rows.map(([d,f,s,u])=>'<div class="event"><time>'+d+'</time><p>'+f+'</p>'+link(u||c.events[0][3],s)+'</div>').join('')+'</section><button class="active" id="go">Zoek in archieven →</button></div><div><section><h2>'+c.town+'</h2><iframe title="Omgeving van '+c.town+'" src="https://www.openstreetmap.org/export/embed.html?bbox='+[x-.06,y-.035,x+.06,y+.035].join(',')+'&amp;layer=mapnik"></iframe><small>Huidige kaart · plaatsindicatie, geen vindplaats</small>'+link('https://www.openstreetmap.org/#map=13/'+y+'/'+x,'Grotere kaart')+'</section><section class="hint"><b>Onderzoekstip</b><p>'+c.hint+'</p>'+(c.extra?link(c.extra,'Politielijst · volgorde kan wijzigen'):'')+'</section></div></div>'
- $('go').onclick=()=>render(1)
+ p.innerHTML='<div class="grid"><div><section><h2>Wat is er bekend?</h2><small>Van de vermissing tot de laatste update in dit dossier.</small>'+rows.map(([d,f,s,u],i)=>'<div class="event"><time>'+d+'</time><h3>'+(i?info[i]:'Vermissing')+'</h3><p>'+f+'</p>'+link(u||c.events[0][3],'Bron · '+s+(c.extra&&i?' (11 mei 2026)':''))+'</div>').join('')+'</section><section><details id="map"><summary>Bekijk '+c.town+' op de kaart</summary><p>De huidige omgeving. De kaart toont geen exacte locatie of route.</p><div id="frame"></div>'+link('https://www.openstreetmap.org/#map=13/'+y+'/'+x,'OpenStreetMap')+'</details></section></div><div><section class="hint"><b>Broncontrole</b><h3>'+info[3]+'</h3><p>'+c.hint+'</p>'+(c.extra?link(c.extra,'Vergelijk de politielijst')+'<small>De volgorde van de lijst kan veranderen.</small>':'')+'</section><section><b>Zoeksuggestie</b><h3>Archiefonderzoek</h3><p>'+info[4]+'</p><small>Er zijn nog geen opnamen aan dit dossier gekoppeld.</small><button class="primary" id="go">Zoek in archieven →</button></section></div></div>'
+ $('map').ontoggle=()=>{if($('map').open&&!$('frame').childElementCount)$('frame').innerHTML='<iframe title="Omgeving van '+c.town+'" src="https://www.openstreetmap.org/export/embed.html?bbox='+[x-.06,y-.035,x+.06,y+.035].join(',')+'&amp;layer=mapnik"></iframe>'}
+ $('go').onclick=()=>{render(1);$('tabs').scrollIntoView();$('town').focus({preventScroll:true})}
  }else if(n===1){
- p.innerHTML='<section><h2>Zoek naar opnamen uit de omgeving</h2><div class="row"><label>Plaats<input id="town"></label><label>Extra zoekterm<input id="term"></label></div><div class="row"><label>Vanaf<input type="date" id="from"></label><label>Tot en met<input type="date" id="to"></label></div><div id="results" class="links"></div></section><small>Zoeklinks openen externe diensten. Datums zijn zoekwoorden. Controleer opname- en publicatiedatum afzonderlijk. TRACE heeft geen toegang tot besloten camerabeelden.</small>'
- $('town').value=c.town;$('term').placeholder=c.term;$('from').value=c.date;$('to').value=new Date(Date.parse(c.date)+86400000).toISOString().slice(0,10)
- p.querySelectorAll('input').forEach(el=>el.oninput=queries);queries()
+ p.innerHTML='<section><h2>Zoek op plaats en datum</h2><p>'+info[4]+'</p><small>De voorgestelde periode is een zoekvenster. Controleer altijd de opnamedatum los van de publicatiedatum.</small><br><div class="row"><label>Plaats<input id="town"></label><label>Extra zoekterm (optioneel)<input id="term"></label></div><div class="row"><label>Vanaf<input type="date" id="from"></label><label>Tot en met · max. 7 dagen<input type="date" id="to"></label></div><button id="reset">Herstel voorstel</button></section><section><h2>Externe zoekopdrachten</h2><small>Een klik opent de zoekdienst met de aangegeven filters. TRACE doorzoekt geen besloten camerabeelden.</small><div id="results" class="links" aria-live="polite"></div></section>'
+ const fields=['town','term','from','to']
+ function fill(values){fields.forEach((f,i)=>$(f).value=values[i]);queries()}
+ const defaults=[c.town,'',c.date,new Date(Date.parse(c.date)+86400000).toISOString().slice(0,10)]
+ $('term').placeholder='Bijv. '+c.term
+ $('reset').onclick=()=>{delete settings[id];fill(defaults)}
+ p.querySelectorAll('input').forEach(el=>el.oninput=()=>{settings[id]=fields.map(f=>$(f).value);queries()})
+ fill(settings[id]||defaults)
  }else{
- p.innerHTML='<section><h2>Onderzoeksnotities</h2><small>Alleen in deze browser, ongecodeerd. Bewaar hier geen gevoelige gegevens.</small><textarea aria-label="Notities" id="notes" placeholder="Bron-URL, opnamedatum, tijdcode, wat is zichtbaar en wat blijft onzeker?"></textarea><div class="row"><button id="save">Exporteer dossier (.txt)</button><small id="state"></small></div></section>'
+ p.innerHTML='<section><h2>Onderzoeksnotities</h2><small>Automatisch bewaard in deze browser, zonder versleuteling. Vermijd persoonsgegevens. De export bevat de tijdlijn, bronnen en je eigen notities.</small><textarea aria-label="Notities" id="notes" placeholder="Bron-URL, opnamedatum, tijdcode, wat is zichtbaar en wat blijft onzeker?"></textarea><div class="row"><button id="save">Exporteer dossier (.txt)</button><small id="state"></small></div></section>'
  const key='trace.notes.'+id,a=$('notes')
  try{a.value=localStorage.getItem(key)||''}catch{$('state').textContent='Opslag niet beschikbaar'}
  a.oninput=()=>{try{localStorage.setItem(key,a.value);$('state').textContent='Lokaal opgeslagen'}catch{$('state').textContent='Opslaan mislukt'}}
@@ -61,9 +91,18 @@ function render(n){
 }
 function queries(){
  const a=$('from').value,z=$('to').value,q=$('town').value.trim()+' '+$('term').value.trim(),r=$('results'),days=(Date.parse(z)-Date.parse(a))/86400000
- if(!q.trim()||!Number.isInteger(days)||days<0||days>6){r.textContent='Vul een zoekterm en een periode van één tot zeven dagen in.';return}
+ if(!$('town').value.trim()||!Number.isInteger(days)||days<0||days>6){r.textContent='Vul een plaats en een periode van één tot zeven dagen in.';return}
  const dates=Array.from({length:days+1},(_,i)=>'"'+fmt(new Date(Date.parse(a)+86400000*i).toISOString().slice(0,10))+'"').join(' OR '),full=q+' ('+dates+')',year=q+' '+a.slice(0,4),google='https://www.google.com/search?q='
- r.innerHTML=link(google+enc(full+' (foto OR film OR evenement)'),'Foto’s en evenementen · geselecteerde dagen')+link(google+enc('site:delpher.nl '+full),'Delpher via Google · geselecteerde dagen')+link('https://archive.org/search?query='+enc(q+' AND date:['+a+' TO '+z+']'),'Internet Archive · datumbereik')+link('https://www.youtube.com/results?search_query='+enc(year+' amateurfilm'),'YouTube · startjaar')+link('https://www.flickr.com/search/?text='+enc(year),'Flickr · startjaar')+link(google+enc('site:beeldengeluid.nl '+year),'Beeld & Geluid via Google · startjaar')+link(google+enc('"'+c.name+'" site:politie.nl/nieuws'),'Politieberichten · alle jaren')
+ r.innerHTML='<output></output>'
+ r.querySelector('output').textContent=full
+ const option=(u,s,d)=>{const a=document.createElement('a');a.target='_blank';a.rel='noopener noreferrer';a.href=u;a.textContent=s+' ↗';const m=document.createElement('small');m.textContent=d;a.append(m);r.append(a)}
+ option(google+enc(full+' (foto OR film OR evenement)'),'Google','Datums als zoekwoorden · foto, film of evenement')
+ option(google+enc('site:delpher.nl '+full),'Delpher via Google','Datums als zoekwoorden · kranten en tijdschriften')
+ option('https://archive.org/search?query='+enc(q+' AND date:['+a+' TO '+z+']'),'Internet Archive','Datumveld van het archief · '+a+' t/m '+z)
+ option('https://www.youtube.com/results?search_query='+enc(year+' amateurfilm'),'YouTube',year+' amateurfilm')
+ option('https://www.flickr.com/search/?text='+enc(year),'Flickr',year)
+ option(google+enc('site:beeldengeluid.nl '+year),'Beeld & Geluid via Google',year)
+ option(google+enc('"'+c.name+'" site:politie.nl/nieuws'),'Politieberichten via Google',c.name+' · alle jaren, zonder plaatsfilter')
 }
 $('search').oninput=list;window.onhashchange=select;select()
 </script></html>
