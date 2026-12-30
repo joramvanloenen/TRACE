@@ -1,7 +1,7 @@
 {
  "updated": "2026-12-30",
  "total": 279,
- "parsed": 276,
+ "parsed": 279,
  "rows": [
   {
    "path": "/vermist/vermiste-volwassenen/2026/december/pl1100-2026317430",
@@ -136,7 +136,10 @@
    "name": "René",
    "town": "Valkenswaard, Oost-Brabant",
    "date": "2025-11-01",
-   "xy": null
+   "xy": [
+    5.449,
+    51.324
+   ]
   },
   {
    "path": "/vermist/vermiste-volwassenen/2025/augustus/2025281710",
@@ -167,6 +170,13 @@
     6.118,
     52.519
    ]
+  },
+  {
+   "path": "/vermist/vermiste-volwassenen/2024/december/2024316719",
+   "name": "Vermissing Mohamed CHAKIR",
+   "town": "",
+   "date": "2007-01-01",
+   "xy": null
   },
   {
    "path": "/vermist/vermiste-volwassenen/1990/juni/2014065548",
@@ -348,7 +358,10 @@
    "name": "Kelly Zhihan LI",
    "town": "Amsterdam AMC",
    "date": "2022-04-10",
-   "xy": null
+   "xy": [
+    4.905,
+    52.373
+   ]
   },
   {
    "path": "/vermist/vermiste-volwassenen/2020/juni/2020136190",
@@ -359,6 +372,13 @@
     5.611,
     51.439
    ]
+  },
+  {
+   "path": "/vermist/vermiste-volwassenen/1989/september/jan-van-dijk",
+   "name": "Jan van Dijk",
+   "town": "",
+   "date": "1989-09-17",
+   "xy": null
   },
   {
    "path": "/vermist/vermiste-volwassenen/2021/april/2021504427",
@@ -487,7 +507,10 @@
    "name": "El Bouzidi Hallouzi",
    "town": "Den Haag",
    "date": "1987-11-19",
-   "xy": null
+   "xy": [
+    4.293,
+    52.072
+   ]
   },
   {
    "path": "/vermist/vermiste-volwassenen/2019/juni/2019177236",
@@ -572,6 +595,13 @@
     5.095,
     52.089
    ]
+  },
+  {
+   "path": "/vermist/vermiste-volwassenen/1987/oktober/17084268",
+   "name": "Peter Romkes",
+   "town": "",
+   "date": "1987-10-09",
+   "xy": null
   },
   {
    "path": "/vermist/vermiste-volwassenen/2010/december/10261697",
@@ -720,7 +750,10 @@
    "name": "Salim Unal",
    "town": "Den Haag",
    "date": "1998-08-20",
-   "xy": null
+   "xy": [
+    4.293,
+    52.072
+   ]
   },
   {
    "path": "/vermist/vermiste-volwassenen/2016/juni/16053795",
@@ -751,7 +784,10 @@
    "name": "Jules Clement",
    "town": "Den Bosch",
    "date": "1984-12-22",
-   "xy": null
+   "xy": [
+    5.296,
+    51.71
+   ]
   },
   {
    "path": "/vermist/vermiste-volwassenen/2015/mei/15013348",
@@ -818,7 +854,10 @@
    "name": "Arie Cornelis van den Berg",
    "town": "Amsterdam-Slotermeer",
    "date": "1967-12-11",
-   "xy": null
+   "xy": [
+    4.905,
+    52.373
+   ]
   },
   {
    "path": "/vermist/vermiste-volwassenen/2014/november/14043050",
@@ -907,7 +946,10 @@
    "name": "Zoryana Tupis",
    "town": "Oostrum ( gemeente Venray)",
    "date": "2013-07-21",
-   "xy": null
+   "xy": [
+    6.02,
+    51.53
+   ]
   },
   {
    "path": "/vermist/vermiste-volwassenen/2013/december/13112565",
@@ -975,7 +1017,10 @@
    "name": "Mohamed Abdul Kadir Ali",
    "town": "Den Haag",
    "date": "2013-04-22",
-   "xy": null
+   "xy": [
+    4.293,
+    52.072
+   ]
   },
   {
    "path": "/vermist/vermiste-volwassenen/2011/maart/13042238",
@@ -1359,7 +1404,10 @@
    "name": "Khadija Mallouk",
    "town": "Den Haag",
    "date": "1996-09-02",
-   "xy": null
+   "xy": [
+    4.293,
+    52.072
+   ]
   },
   {
    "path": "/vermist/vermiste-volwassenen/1996/juni/04130291",
@@ -1453,14 +1501,20 @@
    "name": "Jacob Abraham Pieter Heijboer",
    "town": "Oosterhout (NB)",
    "date": "2005-08-23",
-   "xy": null
+   "xy": [
+    4.86,
+    51.64
+   ]
   },
   {
    "path": "/vermist/vermiste-volwassenen/1993/mei/02050050",
    "name": "Herman Marinus Bastiaan van Pel",
    "town": "Hengelo (Ov)",
    "date": "1993-05-08",
-   "xy": null
+   "xy": [
+    6.79,
+    52.27
+   ]
   },
   {
    "path": "/vermist/vermiste-volwassenen/2005/november/05060636",
@@ -1710,7 +1764,10 @@
    "name": "Clara Ventura Tiago",
    "town": "'s Gravendeel",
    "date": "2010-12-28",
-   "xy": null
+   "xy": [
+    4.605,
+    51.771
+   ]
   },
   {
    "path": "/vermist/vermiste-volwassenen/2010/december/10171688",
@@ -1872,7 +1929,10 @@
    "name": "Michelle Willard",
    "town": "Den Haag",
    "date": "1985-07-07",
-   "xy": null
+   "xy": [
+    4.293,
+    52.072
+   ]
   },
   {
    "path": "/vermist/vermiste-volwassenen/1982/juli/03260185",
@@ -1977,7 +2037,10 @@
    "name": "Geert Medema",
    "town": "Groningen Nederland",
    "date": "1981-04-20",
-   "xy": null
+   "xy": [
+    6.563,
+    53.222
+   ]
   },
   {
    "path": "/vermist/vermiste-volwassenen/1974/maart/pl2100-2018010270",
@@ -2390,7 +2453,10 @@
    "name": "J.A. Greuter",
    "town": "Amsterdam (het IJ)",
    "date": "1959-12-23",
-   "xy": null
+   "xy": [
+    4.905,
+    52.373
+   ]
   },
   {
    "path": "/vermist/vermiste-volwassenen/1975/december/2020043172",
