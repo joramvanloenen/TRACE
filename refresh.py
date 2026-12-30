@@ -32,8 +32,10 @@ with sync_playwright() as pw:
    line=' '.join(raw.split())
    m=re.search(r'Vermist sinds\s*:?\s*(\d{1,2}-\d{1,2}-\d{4})\s*Vermist uit\s*:?\s*(.*?)(?:Lees meer|chevron|$)',line,re.I)
    if not m:
-    print('Format',path,line[-140:]);continue
-   town=m[2].strip()
+    m=re.search(r'Vermist sinds\s*:?\s*(\d{1,2}-\d{1,2}-\d{4})',line,re.I)
+    if not m:raise ValueError('Missing date '+path)
+    town=''
+   else:town=m[2].strip()
    name=re.split('Vermiste volwassene|Vermist kind|Vermist sinds',line,flags=re.I)[0].strip()
    records[path]=dict(path=path,name=name,town=town,date=datetime.datetime.strptime(m[1],'%d-%m-%Y').date().isoformat())
   print(n,len(records),total)
@@ -43,7 +45,7 @@ with sync_playwright() as pw:
    print(str(links[:1])[:450],body[200:650]);raise ValueError('No new records')
   time.sleep(.45)
  b.close()
-assert total-5<=len(records)<=total and total>10
+assert len(records)==total and total>10
 rows=[]
 for r in records.values():
  for code,date in [('05240600','1993-08-31'),('99030002','1992-01-15'),('02200027','1984-07-28')]:
@@ -51,12 +53,15 @@ for r in records.values():
  if not '1950-01-01'<=r['date']<=today:continue
  town=re.sub(r'\s*\(Nederland\)\s*$','',r['town'],flags=re.I).strip()
  r['town']=town
+ aliases={'Den Haag':"'s-Gravenhage",'Den Bosch':"'s-Hertogenbosch","'s Gravendeel":"'s-Gravendeel",'Groningen Nederland':'Groningen','Amsterdam-Slotermeer':'Amsterdam','Amsterdam (het IJ)':'Amsterdam','Amsterdam AMC':'Amsterdam','Valkenswaard, Oost-Brabant':'Valkenswaard'}
+ query=aliases.get(town,town)
+ coords.update({'Oosterhout (NB)':[4.86,51.64],'Hengelo (Ov)':[6.79,52.27],'Oostrum ( gemeente Venray)':[6.02,51.53]})
  if town not in coords:
   coords[town]=None
-  if town and '(' not in town:
+  if query and '(' not in query:
    try:
-    data=requests.get('https://api.pdok.nl/bzk/locatieserver/search/v3_1/free',params={'q':town,'fq':'type:woonplaats','rows':5},timeout=6).json()
-    matches=[d for d in data['response']['docs'] if d['woonplaatsnaam'].casefold()==town.casefold()]
+    data=requests.get('https://api.pdok.nl/bzk/locatieserver/search/v3_1/free',params={'q':query,'fq':'type:woonplaats','rows':5},timeout=6).json()
+    matches=[d for d in data['response']['docs'] if d['woonplaatsnaam'].casefold()==query.casefold()]
     if len(matches)==1:coords[town]=[round(float(x),3) for x in re.findall(r'[\d.]+',matches[0]['centroide_ll'])]
    except Exception as e:print(type(e).__name__)
    time.sleep(.15)
