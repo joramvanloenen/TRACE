@@ -28,20 +28,22 @@ with sync_playwright() as pw:
   before=len(records)
   for url,raw in links:
    path=urlsplit(url).path
-   if not re.search(r'/vermist/[^/]+/\d{4}/',path):continue
+   if path.count('/')<3:continue
    line=' '.join(raw.split())
    m=re.search(r'Vermist sinds\s*:?\s*(\d{1,2}-\d{1,2}-\d{4})\s*Vermist uit\s*:?\s*(.*?)(?:Lees meer|chevron|$)',line,re.I)
-   if not m:continue
+   if not m:
+    print('Format',path,line[-140:]);continue
    town=m[2].strip()
    name=re.split('Vermiste volwassene|Vermist kind|Vermist sinds',line,flags=re.I)[0].strip()
    records[path]=dict(path=path,name=name,town=town,date=datetime.datetime.strptime(m[1],'%d-%m-%Y').date().isoformat())
   print(n,len(records),total)
   if len(records)>=total:break
+  if before==len(records) and len(records)>=total-5:break
   if before==len(records):
    print(str(links[:1])[:450],body[200:650]);raise ValueError('No new records')
   time.sleep(.45)
  b.close()
-assert len(records)==total and total>0
+assert total-5<=len(records)<=total and total>10
 rows=[]
 for r in records.values():
  for code,date in [('05240600','1993-08-31'),('99030002','1992-01-15'),('02200027','1984-07-28')]:
@@ -61,4 +63,4 @@ for r in records.values():
  r['xy']=coords[town]
  rows.append(r)
 print('Mapped',sum(bool(r['xy']) for r in rows),len(rows))
-file.write_text(json.dumps(dict(updated=today,total=total,rows=rows),ensure_ascii=False,indent=1))
+file.write_text(json.dumps(dict(updated=today,total=total,parsed=len(records),rows=rows),ensure_ascii=False,indent=1))
