@@ -8,6 +8,14 @@ aside h2{margin:0}aside input{margin:17px 0;font-size:14px}aside button{display:
 @media(max-width:1100px){main{grid-template-columns:218px minmax(0,1fr);padding:24px 3%}.grid{grid-template-columns:1fr}#title,section{padding:20px}.grid{gap:0}}
 @media(max-width:780px){main{display:block;padding:14px}header{padding:13px 16px}header span,aside>div,aside details{display:none}#switch{display:flex;width:100%;justify-content:space-between;margin-bottom:12px}aside.open>div,aside.open details{display:block}aside.open{padding-bottom:18px}aside input{margin:9px 0}aside button{padding:10px}#title{padding:18px}#title .between{display:block}#title a{display:block;text-align:center;margin-top:17px}#title .row{gap:10px 24px;font-size:14px}#title svg{width:75%;opacity:.25}h1{margin-bottom:16px}nav{justify-content:space-between;gap:0;margin:3px 0 15px}nav button{font-size:14px;padding:12px 3px}section{padding:17px}header a{font-size:13px}strong{font-size:18px}.brand{gap:7px}.row{gap:4px 12px}}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}.facts>div{padding:13px 0;border-top:1px solid var(--line)}.facts p{margin:5px 0}.facts b{letter-spacing:.5px}.facts .gap b{color:#8e5017}.place{padding:12px 0;border-top:1px solid var(--line)}.place p{margin:3px 0}.place a{font-size:13px}.sourceLinks{display:flex;flex-wrap:wrap;gap:6px 15px}.sourceLinks a{font-size:13px}@media(max-width:680px){.facts{display:block}}
+.atlas{padding:18px}.atlas h2{margin:0}.atlas .between button,.filters button{font-size:13px;padding:8px 11px}.layout{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(210px,1fr);gap:18px;margin-top:16px}
+#geo{position:relative;overflow:hidden;height:clamp(345px,44vh,540px);background-color:#deebe9;background-image:linear-gradient(#c9dedc 1px,transparent 1px),linear-gradient(90deg,#c9dedc 1px,transparent 1px);background-size:32px 32px;touch-action:none;cursor:grab;isolation:isolate;border-radius:10px;user-select:none}#geo:active{cursor:grabbing}#tiles img{position:absolute;left:0;top:0;width:256px;height:256px;pointer-events:none;filter:saturate(.6)}
+.zoom{position:absolute;top:10px;left:10px;display:grid;gap:4px}.zoom button{font-size:22px;line-height:1;width:40px;height:40px;padding:0}.zoom button:disabled{opacity:.6}
+.credit,#scale{position:absolute;bottom:0;background:#fffffff2;padding:2px 4px;font-size:10px}.credit{right:0}#scale{left:6px;bottom:6px;text-align:center;border-bottom:2px solid #142d37;white-space:nowrap}
+.pt{display:flex;align-items:center;gap:6px;font-size:13px;padding:6px;--tone:#006c62;color:#173440}.pt span{display:grid;place-items:center;min-width:27px;height:27px;border-radius:30px;background:var(--tone);color:white;padding:0 6px}.pt em{font-style:normal}.typeB{--tone:#384e98}.typeZ{--tone:#965215}#pins .pt{position:absolute;transform:translate(-50%,-50%);border-radius:40px;box-shadow:0 2px 6px #14334155;padding:3px;border:2px solid white}#pins .pt em{position:absolute;left:50%;top:calc(100% + 4px);transform:translateX(-50%);padding:3px 7px;background:white;border-radius:5px;box-shadow:0 1px 5px #14334144}#pins .pt[aria-pressed=true]{box-shadow:0 0 0 6px #183e5044;z-index:1}#pins .pt[aria-pressed=true] em,.filters button[aria-pressed=true]{background:#153b48;color:white}
+#steps,.filters{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}#steps .pt[aria-pressed=true]{border-color:var(--tone);background:#f1f5f6}
+#focus{background:#edf5f4;padding:18px;border-radius:10px;align-self:start}#focus h2{margin:6px 0}#focus p{margin:13px 0}.route{margin-top:17px;border-top:1px solid var(--line);padding-top:15px;font-size:14px}.route p{margin-bottom:5px}#warning{color:#854815}#mapLink{width:100%;margin:0 0 14px}
+@media(max-width:970px){.layout{grid-template-columns:1fr}}@media(max-width:780px){nav{gap:4px}nav button{font-size:13px;padding:11px 1px}.atlas{padding:12px}.atlas .between{gap:4px}.atlas h2{font-size:17px}.filters button{padding:7px;font-size:12px}#geo{height:320px}#steps .pt{font-size:12px}}
 </style>
 <header><div class="brand"><svg width="35" height="35" viewBox="0 0 40 40" fill="none" stroke="#80e9c7" stroke-width="3"><circle cx="20" cy="20" r="15" stroke-dasharray="17 6.56"/><path d="M20 0v12M20 28v12M0 20h12M28 20h12"/><circle cx="20" cy="20" r="3"/></svg><strong>TRACE</strong><span>Onderzoek naar historische vermissingen</span></div><a href="https://www.politie.nl/vermist" target="_blank" rel="noopener">Politieregister ↗</a></header>
 <main><aside id="side"><button id="switch" aria-expanded="false" aria-controls="picker">Wissel dossier <span>⌄</span></button><div id="picker"><div class="between"><h2>Dossiers</h2><b id="count"></b></div><input id="search" type="search" placeholder="Naam, plaats, jaar of nr." aria-label="Zoek dossier"><div id="list"></div></div><details><summary>Over deze selectie</summary><p>TRACE is onafhankelijk. Deze handmatig gekozen dossiers komen uit het Nederlandse politieregister. De informatie wordt niet automatisch bijgewerkt.</p>Broncontrole · 30 december 2026</details></aside>
@@ -78,7 +86,7 @@ function summaryCard(d){
  return '<section><h2>Nacht van '+d.night+'</h2><div class="facts">'+[['Wat we weten',d.known],['Open vragen',d.unknown],['Niet vermeld in de bronnen',d.missing],['Niet vrijgegeven door politie?','In de geraadpleegde politieberichten staat niet welke details bewust buiten de publiciteit zijn gehouden.']].map(([k,v],i)=>'<div class="'+(i%2?'gap':'')+'"><b>'+k+'</b><p>'+v+'</p></div>').join('')+'</div><div class="sourceLinks">'+link(url,'Politie · persoonskaart')+d.sources.map(([s,u])=>link(u,s)).join('')+'</div></section>'
 }
 function locationCard(d){
- return '<section><h2>Locaties en route</h2><p>'+d.route+'</p>'+d.places.map(([name,desc])=>'<div class="place"><h3>'+name+'</h3><p>'+desc+'</p>'+link('https://www.openstreetmap.org/search?query='+enc(name+', Nederland'),'Bekijk plaats')+'</div>').join('')+'<small>Kaarten tonen de huidige plaatsen, geen gereconstrueerde route.</small></section>'
+ return '<section><h2>Locaties en route</h2><button class="primary" id="mapLink">Open reconstructiekaart →</button><p>'+d.route+'</p>'+d.places.map(([name,desc])=>'<div class="place"><h3>'+name+'</h3><p>'+desc+'</p>'+link('https://www.openstreetmap.org/search?query='+enc(name+', Nederland'),'Bekijk plaats')+'</div>').join('')+'<small>Kaarten tonen de huidige plaatsen, geen gereconstrueerde route.</small></section>'
 }
 let info
 function select(){
@@ -88,17 +96,113 @@ function select(){
  document.title=c.name+' · TRACE'
  const contours=Array.from({length:34},(_,i)=>'<path transform="translate('+i*9+' '+(-i*3)+')" d="M-50 -40 Q235 14 95 120 T240 375"/>').join('')
  $('title').innerHTML='<svg aria-hidden="true" viewBox="0 0 450 250" preserveAspectRatio="xMaxYMid slice" stroke="#61b2ac" fill="none">'+contours+'</svg><b>Zaaknummer · '+id+'</b><h1>'+c.name+'</h1><div class="between"><div class="row"><div><small>Vermist sinds</small>'+fmt(c.date)+'</div><div><small>Vermist uit</small>'+c.town+', '+info[0]+'</div></div>'+link(url,'Tip melden bij politie')+'</div>'
- list();render(0)
+ list();render(tab===3?3:0)
+}
+
+// Town centres, never residential addresses. Codes distinguish source roles.
+const atlas={
+ '05240600':[
+ ['Maastricht',50.85,5.69,'A','Feest en vertrek','Rond middernacht','Na een feest bij Circumflex vertrok Tanja op de fiets. De markering geeft alleen de stad aan.',0],
+ ['Gronsveld',50.81,5.73,'B','Beoogde bestemming','Aankomst uitgebleven','Tanja bereikte haar kamer niet. Er is hier geen bevestigde waarneming.',0]],
+ '99030002':[
+ ['Koekange',52.70,6.32,'A','Plaats van vermissing','14 op 15 januari','De reconstructie begint bij de woonplaats. De bronnen bevestigen geen vertrek naar school.',0]],
+ '02200027':[
+ ['Gorinchem',51.8365,4.9724,'A','Avond uit','28 juli 1984','Omroep Brabant noemt Gorinchem als uitgaansplaats. De precieze terugweg is onbekend.',0],
+ ['Nieuwendijk',51.7706,4.9222,'B','Thuiskomst','29 juli · circa 01.45–02.00 uur','De bronnen geven verschillende tijdstippen. Na thuiskomst ontbreekt een bevestigde vervolgroute.',1],
+ ['Nieuwendijk',51.7706,4.9222,'Z','Zoekactie','10 oktober 2023','De zoekactie leverde geen relevante vondsten op. De markering staat op dezelfde dorpskern als B en duidt geen zoekadres aan.',2]]
+}
+let cleanup=()=>{}
+function reconstruction(){
+ const data=atlas[id],d=briefs[id],hasSearch=data.length===3
+ $('panel').innerHTML='<section class="atlas"><div class="between"><h2>Reconstructiekaart</h2><button id="fit">Toon alles</button></div><small>Huidige kaart · plaatscentra, geen exacte adressen. Kies een punt voor uitleg en bronnen.</small><div class="filters" id="filters"></div><div class="layout"><div><div id="geo" tabindex="0" role="region" aria-label="Kaart. Versleep of gebruik de pijltjestoetsen."><div id="tiles"></div><div id="pins"></div><div class="zoom"><button id="plus" aria-label="Inzoomen">+</button><button id="minus" aria-label="Uitzoomen">−</button></div><span id="scale"></span><a class="credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap-bijdragers</a></div><small id="warning" role="status"></small><div id="steps"></div></div><div id="focus" aria-live="polite"></div></div><div class="route"><b>Wat weten we over de route?</b><p>'+d.route+'</p>'+ (data.length>1?'De letters geven de volgorde in het verhaal aan. De tussenliggende wegen zijn onbekend.':'Er is geen tweede bevestigde plaats om een traject mee te tekenen.')+'</div></section>'
+ const box=$('geo'),tiles=$('tiles'),pins=$('pins'),steps=$('steps'),filters=$('filters')
+ let selected=0,z=12,center,drag,mode=0
+ const project=(lat,lon)=>[(lon+180)/360,(1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2]
+ const pts=data.map(a=>project(a[1],a[2])),world=()=>256*2**z
+ function fit(){
+ const a=pts[0],b=pts[1]||a
+ center=a.map((v,k)=>(v+b[k])/2)
+ z=13
+ while(z>8&&(Math.abs(a[0]-b[0])*world()>box.clientWidth-140||Math.abs(a[1]-b[1])*world()>box.clientHeight-155))z--
+ draw()
+ }
+ function draw(){
+ const w=box.clientWidth,h=box.clientHeight,W=world(),left=center[0]*W-w/2,top=center[1]*W-h/2
+ const used=new Set()
+ for(let x=Math.floor(left/256);x*256<left+w;x++)for(let y=Math.floor(top/256);y*256<top+h;y++){
+ const key=z+'-'+x+'-'+y
+ used.add(key)
+ let img=tiles.querySelector('[data-key="'+key+'"]')
+ if(!img){
+ img=new Image();img.alt='';img.dataset.key=key;img.referrerPolicy='strict-origin'
+ img.onload=img.onerror=()=>{if(tiles.isConnected)$('warning').textContent=tiles.querySelector('img[data-broken]')?'Kaartachtergrond deels niet beschikbaar. De plaatsmarkeringen blijven bruikbaar.':''}
+ const failed=img.onerror
+ img.onerror=()=>{img.dataset.broken='1';img.hidden=true;failed()}
+ img.src='https://tile.openstreetmap.org/'+z+'/'+x+'/'+y+'.png';tiles.append(img)
+ }
+ img.style.transform='translate('+Math.round(x*256-left)+'px,'+Math.round(y*256-top)+'px)'
+ }
+ for(const img of [...tiles.children])if(!used.has(img.dataset.key))img.remove()
+ pins.querySelectorAll('button').forEach(el=>{
+ const i=+el.dataset.i,a=pts[i],px=a[0]*W-left,py=a[1]*W-top
+ el.style.left=px+'px';el.style.top=py+'px'
+ el.classList.toggle('west',px>w*.52)
+ })
+ const meters=40075017*Math.cos(data[0][1]*Math.PI/180)/W
+ const m=[10000,5000,2000,1000,500,200,100,50].find(n=>n/meters<90)||50
+ $('scale').textContent=m>=1000?m/1000+' km':m+' m';$('scale').style.width=m/meters+'px'
+ $('plus').disabled=z>=14;$('minus').disabled=z<=8
+ }
+ function choose(i,pan=false){
+ selected=i
+ const a=data[i],src=a[7]===2?['Politie · zoekactie',c.events[0][3]]:d.sources[a[7]]
+ $('focus').innerHTML='<b>'+a[3]+' · '+a[4]+'</b><h2>'+a[0]+'</h2><small>'+a[5]+'</small><p>'+a[6]+'</p><div class="sourceLinks">'+link(src[1],src[0])+(a[7]===1?link(d.sources[0][1],d.sources[0][0]):'')+'</div><button class="primary" id="near">Zoek in archieven →</button>'
+ $('near').onclick=()=>{
+ const days=a[3]==='Z'?['2023-10-10','2023-10-10']:id==='99030002'?['1992-01-14',c.date]:[c.date,new Date(Date.parse(c.date)+86400000).toISOString().slice(0,10)]
+ settings[id]=[a[0],'',...days];render(1);$('tabs').scrollIntoView()
+ }
+ pins.replaceChildren();steps.replaceChildren()
+ data.forEach((v,j)=>{
+ if(mode===1&&v[3]==='Z'||mode===2&&v[3]!=='Z')return
+ for(const host of [pins,steps]){
+ if(host===pins&&mode===0&&hasSearch&&j>0&&j!==(i===2?2:1))continue
+ const btn=document.createElement('button')
+ btn.dataset.i=j;btn.className='pt type'+v[3];btn.setAttribute('aria-pressed',j===i)
+ btn.innerHTML='<span>'+((host===pins&&mode===0&&hasSearch&&j>0)?'B/Z':v[3])+'</span><em>'+(host===pins?v[0]:v[4])+'</em>'
+ btn.onclick=()=>choose(host===pins&&hasSearch&&j>0&&!mode&&selected===j?(j===1?2:1):j,host===steps)
+ host.append(btn)
+ }
+ })
+ if(pan)center=pts[i].slice()
+ draw()
+ }
+ if(hasSearch)['Alles','Vermissing · 1984','Zoekactie · 2023'].forEach((label,i)=>{
+ const btn=document.createElement('button');btn.textContent=label;btn.setAttribute('aria-pressed',i===0)
+ btn.onclick=()=>{mode=i;Array.from(filters.children).forEach((e,j)=>e.setAttribute('aria-pressed',i===j));fit();choose(i===2?2:0,i===2)}
+ filters.append(btn)
+ })
+ $('fit').onclick=()=>{if(hasSearch)filters.firstChild.click();else fit()}
+ function zoom(delta){z=Math.min(14,Math.max(8,z+delta));draw()}
+ $('plus').onclick=()=>zoom(1);$('minus').onclick=()=>zoom(-1)
+ function shift(x,y){center=center.map((v,k)=>Math.min(.99,Math.max(.01,v+[x,y][k]/world())));draw()}
+ box.onpointerdown=e=>{if(e.target.closest('button,a')||!e.isPrimary)return;drag=[e.clientX,e.clientY];box.setPointerCapture(e.pointerId)}
+ box.onpointermove=e=>{if(!drag||!box.hasPointerCapture(e.pointerId))return;shift(drag[0]-e.clientX,drag[1]-e.clientY);drag=[e.clientX,e.clientY]}
+ box.onlostpointercapture=()=>drag=null
+ box.onkeydown=e=>{const delta={ArrowLeft:[-60,0],ArrowRight:[60,0],ArrowUp:[0,-60],ArrowDown:[0,60]}[e.key];if(delta){e.preventDefault();shift(...delta)}}
+ fit();choose(0)
+ const ro=new ResizeObserver(()=>{if(box.isConnected)fit()});ro.observe(box);cleanup=()=>ro.disconnect()
 }
 function render(n){
+ cleanup();cleanup=()=>{}
  tab=n
- $('tabs').innerHTML=['Overzicht','Archief zoeken','Mijn notities'].map((s,i)=>'<button aria-pressed="'+(i===n)+'" class="'+(i===n?'on':'')+'">'+s+'</button>').join('')
- Array.from($('tabs').children).forEach((el,i)=>el.onclick=()=>{render(i);$('tabs').children[i].focus({preventScroll:true})})
+ $('tabs').innerHTML=['Overzicht','Kaart','Archief zoeken','Notities'].map((s,j)=>{const i=[0,3,1,2][j];return '<button aria-pressed="'+(i===n)+'" class="'+(i===n?'on':'')+'">'+s+'</button>'}).join('')
+ Array.from($('tabs').children).forEach((el,i)=>el.onclick=()=>{render([0,3,1,2][i]);$('tabs').children[i].focus({preventScroll:true})})
  const p=$('panel'),[x,y]=c.xy
+ if(n===3)return reconstruction()
  if(!n){
  const rows=[[fmt(c.date),c.fact,'Politie · persoonskaart',url],...c.events]
- p.innerHTML=summaryCard(briefs[id])+'<div class="grid"><div><section><h2>Tijdlijn en bronnen</h2><small>Van de vermissing tot de laatste update in dit dossier.</small>'+rows.map(([d,f,s,u],i)=>'<div class="event"><time>'+d+'</time><h3>'+(i?info[i]:'Vermissing')+'</h3><p>'+f+'</p>'+link(u||c.events[0][3],'Bron · '+s+(c.extra&&i?' (11 mei 2026)':''))+'</div>').join('')+'</section><section><details id="map"><summary>Bekijk '+c.town+' op de kaart</summary><p>De huidige omgeving. De kaart toont geen exacte locatie of route.</p><div id="frame"></div>'+link('https://www.openstreetmap.org/#map=13/'+y+'/'+x,'OpenStreetMap')+'</details></section></div><div>'+locationCard(briefs[id])+'<section class="hint"><b>Broncontrole</b><h3>'+info[3]+'</h3><p>'+c.hint+'</p>'+(c.extra?link(c.extra,'Vergelijk de politielijst')+'<small>De volgorde van de lijst kan veranderen.</small>':'')+'</section><section><b>Zoeksuggestie</b><h3>Archiefonderzoek</h3><p>'+info[4]+'</p><small>Er zijn nog geen opnamen aan dit dossier gekoppeld.</small><button class="primary" id="go">Zoek in archieven →</button></section></div></div>'
- $('map').ontoggle=()=>{if($('map').open&&!$('frame').childElementCount)$('frame').innerHTML='<iframe title="Omgeving van '+c.town+'" src="https://www.openstreetmap.org/export/embed.html?bbox='+[x-.06,y-.035,x+.06,y+.035].join(',')+'&amp;layer=mapnik"></iframe>'}
+ p.innerHTML=summaryCard(briefs[id])+'<div class="grid"><div><section><h2>Tijdlijn en bronnen</h2><small>Van de vermissing tot de laatste update in dit dossier.</small>'+rows.map(([d,f,s,u],i)=>'<div class="event"><time>'+d+'</time><h3>'+(i?info[i]:'Vermissing')+'</h3><p>'+f+'</p>'+link(u||c.events[0][3],'Bron · '+s+(c.extra&&i?' (11 mei 2026)':''))+'</div>').join('')+'</section></div><div>'+locationCard(briefs[id])+'<section class="hint"><b>Broncontrole</b><h3>'+info[3]+'</h3><p>'+c.hint+'</p>'+(c.extra?link(c.extra,'Vergelijk de politielijst')+'<small>De volgorde van de lijst kan veranderen.</small>':'')+'</section><section><b>Zoeksuggestie</b><h3>Archiefonderzoek</h3><p>'+info[4]+'</p><small>Er zijn nog geen opnamen aan dit dossier gekoppeld.</small><button class="primary" id="go">Zoek in archieven →</button></section></div></div>'
+ $('mapLink').onclick=()=>{render(3);$('tabs').scrollIntoView()}
  $('go').onclick=()=>{render(1);$('tabs').scrollIntoView();$('town').focus({preventScroll:true})}
  }else if(n===1){
  p.innerHTML='<section><h2>Zoek op plaats en datum</h2><p>'+info[4]+'</p><small>De voorgestelde periode is een zoekvenster. Controleer altijd de opnamedatum los van de publicatiedatum.</small><br><div class="row"><label>Plaats<input id="town"></label><label>Extra zoekterm (optioneel)<input id="term"></label></div><div class="row"><label>Vanaf<input type="date" id="from"></label><label>Tot en met · max. 7 dagen<input type="date" id="to"></label></div><button id="reset">Herstel voorstel</button></section><section><h2>Externe zoekopdrachten</h2><small>Een klik opent de zoekdienst met de aangegeven filters. TRACE doorzoekt geen besloten camerabeelden.</small><div id="results" class="links" aria-live="polite"></div></section>'
