@@ -25,7 +25,11 @@ nav,aside details,.links a,.place,.event{border-color:var(--line)}.event:before{
 #title{background:linear-gradient(108deg,#12232c,#11232b 52%,#143438);border:1px solid #26434a}#title svg{opacity:.25}h1{font-weight:620}#title a,.primary{color:#07261f;background:var(--accent)}.primary:hover,#title a:hover{color:#06241e;background:#a4f5db}
 aside button.active,button:hover,summary:hover,#steps .pt[aria-pressed=true],.filters button[aria-pressed=true]{background:#163235;color:#99f5da}aside button.active{box-shadow:inset 3px 0 var(--accent)}aside button.active small{color:#afd3d0}
 .hint{background:#211e1a;border-color:#43372a}.hint b,.facts .gap b,#warning{color:#f2bd80}#focus{background:#0b141d}#geo{background-color:#14212b;background-image:none}#tiles img{filter:invert(1) hue-rotate(176deg) saturate(.56) brightness(1.25) contrast(.88)}#pins .pt em,.credit,#scale{background:#101820ef;color:#eff8ff}#pins .pt{border-color:#b5eddb}.zoom button{background:#111c28}.zoom button:hover{background:#1e3841}
-</style><header><div class="brand"><svg width="35" height="35" viewBox="0 0 40 40" fill="none" stroke="#80e9c7" stroke-width="3"><circle cx="20" cy="20" r="15" stroke-dasharray="17 6.56"/><path d="M20 0v12M20 28v12M0 20h12M28 20h12"/><circle cx="20" cy="20" r="3"/></svg><strong>TRACE</strong><span>Onderzoek naar historische vermissingen</span></div><a href="https://www.politie.nl/vermist" target="_blank" rel="noopener">Politieregister ↗</a></header>
+</style><style>
+#home{margin-left:auto;border:1px solid #335950;border-radius:8px;padding:8px 14px;background:#142b2b}header{justify-content:flex-start}.nation main{display:block;max-width:1450px;padding-top:22px}.nation aside,.nation #title,.nation nav{display:none}.nation h1{font-size:clamp(28px,3vw,39px);margin:5px 0 16px}.nation #home{background:var(--accent);color:#08241b}.nation #country{display:grid;grid-template-columns:1fr minmax(280px,28%);gap:16px}.nation section{padding:18px}.nation #geo{height:clamp(450px,56vh,720px);margin:12px 0}.nation h2{margin:0}.nation .between{flex-wrap:wrap;gap:8px}.nation button{font-size:13px;padding:8px 12px}.nation .zoom button{font-size:20px;padding:4px}#matches{max-height:clamp(385px,49vh,655px);overflow:auto}#matches div{padding:12px 0;border-top:1px solid var(--line)}#matches small{margin:3px 0}#stats strong{letter-spacing:-1px;font-size:28px;color:var(--accent)}.dates{display:flex;gap:10px;font-size:12px;color:var(--muted);max-width:100%}.dates label{min-width:0}.dates input{display:block;font:14px system-ui;color:white;margin:4px 0;padding:7px;min-width:0}
+#rail{height:54px;margin:12px 12px 5px;position:relative;touch-action:none;user-select:none;background:#0a1119;border-radius:4px}#bars{position:absolute;inset:0;display:flex;gap:2px;align-items:end}#bars i{flex:1;background:#5ab7a4;border-radius:2px 2px 0 0}#window{position:absolute;inset-block:0;cursor:grab;background:#6afbd520;border-block:1px solid #74d9c0}#rail button{position:absolute;top:0;height:100%;width:17px;padding:0;cursor:ew-resize;background:#8be4c9;border:none;border-radius:5px;color:#0d322e}#rail button:after{content:'Ⅱ'}#leftGrip{transform:translateX(-100%)}.filters{align-items:center}.nation #pins .cluster{position:absolute;transform:translate(-50%,-50%);background:#8ff0d0;color:#061a19;border:2px solid #165445;box-shadow:0 0 0 4px #5fe0b22b,0 3px 8px #0007;border-radius:50%;height:31px;min-width:31px;padding:0 5px;font:700 13px system-ui}.nation #pins .cluster:hover{background:#ffcb86;z-index:2}#return{display:none}.nation #return{display:inline}
+@media(max-width:850px){.nation #country{display:block}.nation #geo{height:410px}.nation section{padding:12px}header{flex-wrap:wrap;gap:10px}header a{font-size:12px}#home{padding:6px 9px}.nation header a[target]{display:none}.dates{width:100%}.dates label{flex:1}.nation .filters button{padding:7px;font-size:12px}.nation .brand span{display:none}#matches{max-height:370px}}
+</style><header><div class="brand"><svg width="35" height="35" viewBox="0 0 40 40" fill="none" stroke="#80e9c7" stroke-width="3"><circle cx="20" cy="20" r="15" stroke-dasharray="17 6.56"/><path d="M20 0v12M20 28v12M0 20h12M28 20h12"/><circle cx="20" cy="20" r="3"/></svg><strong>TRACE</strong><span>Onderzoek naar historische vermissingen</span></div><a href="#landelijk" id="home">Landelijke kaart</a><a href="#05240600" id="return">Dossiers</a><a href="https://www.politie.nl/vermist" target="_blank" rel="noopener">Politieregister ↗</a></header>
 <main><aside id="side"><button id="switch" aria-expanded="false" aria-controls="picker">Wissel dossier <span>⌄</span></button><div id="picker"><div class="between"><h2>Dossiers</h2><b id="count"></b></div><input id="search" type="search" placeholder="Naam, plaats, jaar of nr." aria-label="Zoek dossier"><div id="list"></div></div><details><summary>Over deze selectie</summary><p>TRACE is onafhankelijk. Deze handmatig gekozen dossiers komen uit het Nederlandse politieregister. De informatie wordt niet automatisch bijgewerkt.</p>Broncontrole · 30 december 2026</details></aside>
 <article><div id="title"></div><nav id="tabs" aria-label="Dossier"></nav><div id="panel"></div><footer>Controleer de actuele politieoproep voordat je informatie gebruikt. Deel tips alleen met de politie. Benader geen betrokkenen en publiceer geen vermoedens.</footer></article></main>
 <script>
@@ -98,6 +102,10 @@ function locationCard(d){
 }
 let info
 function select(){
+ const home=location.hash==='#landelijk'||!location.hash
+ document.body.classList.toggle('nation',home)
+ if(home){if(c)$('return').href='#'+id;return national()}
+ 
  c=cases.find(x=>x.path.split('/').pop()===location.hash.slice(1))||cases[0]
  id=c.path.split('/').pop();url=police+'vermist/vermiste-volwassenen/'+c.path
  info=labels[cases.indexOf(c)]
@@ -246,5 +254,125 @@ function queries(){
  option(google+enc('site:beeldengeluid.nl '+year),'Beeld & Geluid via Google',year)
  option(google+enc('"'+c.name+'" site:politie.nl/nieuws'),'Politieberichten via Google',c.name+' · alle jaren, zonder plaatsfilter')
 }
+let period
+function national(){
+ cleanup();tab=0;document.title='Vermissingen · TRACE'
+ $('title').innerHTML='';$('tabs').innerHTML=''
+ const start=Date.UTC(1950,0,1),day=86400000,today=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Amsterdam'}),max=(Date.parse(today)-start)/day
+ const iso=n=>new Date(start+n*day).toISOString().slice(0,10)
+ let [lo,hi]=period||[0,max],rows=cases.map(x=>({...x,path:'/vermist/vermiste-volwassenen/'+x.path})),filtered=[],drag,z,center
+ $('panel').innerHTML='<div class="between"><div><b>Nederland · 1950 — heden</b><h1>Vermissingen</h1></div><button id="all">Hele periode</button></div><section id="timeline"><div class="between"><div id="stats"></div><div class="dates"><label>Van<input type="date" id="lo"></label><label>Tot en met<input type="date" id="hi"></label></div></div><div id="rail"><div id="bars"></div><div id="window"></div><button id="leftGrip" aria-label="Begindatum"></button><button id="rightGrip" aria-label="Einddatum"></button></div><div class="between"><small>1950</small><small>1970</small><small>1990</small><small>2010</small><small>'+today.slice(0,4)+'</small></div><div class="filters"><button id="earlier">← 1 jaar</button><button id="ten">Laatste 10 jaar</button><button id="later">1 jaar →</button><small>Sleep de randen of verschuif de selectie met het scrollwiel.</small></div></section><div id="country"><section><div class="between"><b>Per plaats</b><button id="fit">Heel Nederland</button></div><div id="geo" tabindex="0" role="region" aria-label="Kaart. Versleep of gebruik de pijltjestoetsen."><div id="tiles"></div><div id="pins"></div><div class="zoom"><button id="plus" aria-label="Inzoomen">+</button><button id="minus" aria-label="Uitzoomen">−</button></div><span id="scale"></span><a class="credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap-bijdragers</a></div><small id="warning" role="status"></small><small id="source">Politieregister laden…</small></section><section><div class="between"><h2 id="found">Resultaten</h2><button id="clear">Alle</button></div><input id="filter" type="search" placeholder="Zoek naam of plaats" aria-label="Zoek in resultaten"><div id="matches"></div></section></div><small>Alleen openbare politieoproepen, geen historisch totaal van alle meldingen. Datum uit het overzicht, bij uitgewerkte dossiers uit de persoonskaart. Plaatscentra via PDOK. Buitenlandse en onzekere locaties blijven in de lijst.</small>'
+ const box=$('geo'),tiles=$('tiles'),pins=$('pins'),rail=$('rail'),world=()=>256*2**z
+ const project=(lat,lon)=>[(lon+180)/360,(1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2]
+ function fit(){center=project(52.15,5.3);z=Math.max(5,Math.min(8,Math.floor(Math.log2(Math.min(box.clientWidth/3.95,box.clientHeight/4.95)*360/256))));draw()}
+ function draw(){
+ const w=box.clientWidth,h=box.clientHeight,W=world(),left=center[0]*W-w/2,top=center[1]*W-h/2
+ const used=new Set()
+ for(let x=Math.floor(left/256);x*256<left+w;x++)for(let y=Math.floor(top/256);y*256<top+h;y++){
+ const key=z+'-'+x+'-'+y
+ used.add(key)
+ let img=tiles.querySelector('[data-key="'+key+'"]')
+ if(!img){
+ img=new Image();img.alt='';img.dataset.key=key;img.referrerPolicy='strict-origin'
+ img.onload=img.onerror=()=>{if(tiles.isConnected)$('warning').textContent=tiles.querySelector('img[data-broken]')?'Kaartachtergrond deels niet beschikbaar. De plaatsmarkeringen blijven bruikbaar.':''}
+ const failed=img.onerror
+ img.onerror=()=>{img.dataset.broken='1';img.hidden=true;failed()}
+ img.src='https://tile.openstreetmap.org/'+z+'/'+x+'/'+y+'.png';tiles.append(img)
+ }
+ img.style.transform='translate('+Math.round(x*256-left)+'px,'+Math.round(y*256-top)+'px)'
+ }
+ for(const img of [...tiles.children])if(!used.has(img.dataset.key))img.remove()
+
+ const groups=[]
+ for(const r of filtered){
+ if(!r.xy)continue
+ const [u,v]=project(r.xy[1],r.xy[0]),x=u*W-left,y=v*W-top
+ if(x<0||x>w||y<0||y>h)continue
+ let g=groups.find(a=>Math.hypot(a.x-x,a.y-y)<34)
+ if(!g){g={x,y,items:[]};groups.push(g)}
+ g.items.push(r)
+ }
+ pins.replaceChildren()
+ for(const g of groups){
+ const el=document.createElement('button');el.className='cluster';el.style.left=g.x+'px';el.style.top=g.y+'px'
+ el.textContent=g.items.length;el.title=[...new Set(g.items.map(r=>r.town))].join(', ')
+ el.setAttribute('aria-label',el.title+' · '+g.items.length)
+ el.onclick=()=>{show(g.items);if(innerWidth<850)$('found').scrollIntoView({block:'center'})}
+ pins.append(el)
+ }
+ const meters=40075017*Math.cos(52*Math.PI/180)/W
+ const m=[100000,50000,20000,10000,5000,2000,1000,500,200,100,50].find(n=>n/meters<90)||50
+ $('scale').textContent=m>=1000?m/1000+' km':m+' m';$('scale').style.width=m/meters+'px'
+ $('plus').disabled=z>=14;$('minus').disabled=z<=5
+ }
+ 
+ function zoom(delta){z=Math.min(14,Math.max(5,z+delta));draw()}
+ $('plus').onclick=()=>zoom(1);$('minus').onclick=()=>zoom(-1)
+ function shift(x,y){center=center.map((v,k)=>Math.min(.99,Math.max(.01,v+[x,y][k]/world())));draw()}
+ box.onpointerdown=e=>{if(e.target.closest('button,a')||!e.isPrimary)return;drag=[e.clientX,e.clientY];box.setPointerCapture(e.pointerId)}
+ box.onpointermove=e=>{if(!drag||!box.hasPointerCapture(e.pointerId))return;shift(drag[0]-e.clientX,drag[1]-e.clientY);drag=[e.clientX,e.clientY]}
+ box.onlostpointercapture=()=>drag=null
+ box.onkeydown=e=>{const delta={ArrowLeft:[-60,0],ArrowRight:[60,0],ArrowUp:[0,-60],ArrowDown:[0,60]}[e.key];if(delta){e.preventDefault();shift(...delta)}}
+
+ function show(items){
+ $('found').textContent=items.length+' resultaten'
+ const m=$('matches');m.replaceChildren();m.scrollTop=0
+ if(!items.length)m.textContent='Geen oproepen in deze selectie.'
+ for(const r of items){
+ const q=document.createElement('div'),a=document.createElement('a'),sub=document.createElement('small')
+ a.href='https://www.politie.nl'+r.path;a.target='_blank';a.rel='noopener noreferrer';a.textContent=(r.name||'Politieoproep')+' ↗'
+ sub.textContent=fmt(r.date)+' · '+(r.town||'Onbekend')+(r.xy?'':' · zonder kaartpunt')
+ q.append(a,sub)
+ const local=cases.find(x=>r.path.includes(x.path.split('/').pop()))
+ if(local){const l=document.createElement('a');l.href='#'+local.path.split('/').pop();l.textContent='Open dossier →';q.append(l)}
+ m.append(q)
+ }
+ }
+ function update(){
+ period=[lo,hi]
+ const a=iso(lo),b=iso(hi)
+ $('lo').value=a;$('hi').value=b
+ $('leftGrip').style.left=lo/max*100+'%';$('rightGrip').style.left=hi/max*100+'%'
+ $('window').style.left=lo/max*100+'%';$('window').style.width=(hi-lo)/max*100+'%'
+ const term=$('filter').value.toLowerCase().trim()
+ filtered=rows.filter(r=>r.date>=a&&r.date<=b&&(r.name+' '+r.town).toLowerCase().includes(term)).sort((a,b)=>b.date.localeCompare(a.date))
+ $('stats').innerHTML='<strong>'+filtered.length+'</strong> oproepen<small>'+filtered.filter(r=>r.xy).length+' met kaartpunt · '+rows.length+' in de index</small>'
+ show(filtered);draw()
+ }
+ function paint(){
+ const counts=Array(+today.slice(0,4)-1949).fill(0)
+ for(const r of rows)counts[+r.date.slice(0,4)-1950]++
+ $('bars').innerHTML=counts.map((v,i)=>'<i title="'+(1950+i)+' · '+v+'" style="height:'+Math.max(3,100*v/Math.max(1,...counts))+'%"></i>').join('')
+ update()
+ }
+ const slide=(n,a=lo,b=hi)=>{n=Math.max(-a,Math.min(n,max-b));lo=a+n;hi=b+n;update()}
+ for(const key of ['lo','hi']){
+ const input=$(key);input.min=iso(0);input.max=today
+ function set(n){if(key==='lo')lo=Math.max(0,Math.min(n,hi));else hi=Math.min(max,Math.max(lo,n));update()}
+ input.onchange=()=>{if(input.value&&input.validity.valid)set((Date.parse(input.value)-start)/day);else update()}
+ $(key==='lo'?'leftGrip':'rightGrip').onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();set((key==='lo'?lo:hi)+(e.key==='ArrowLeft'?-1:1)*(e.shiftKey?365:1))}}
+ }
+ let grab
+ rail.onpointerdown=e=>{let pos=(e.clientX-rail.getBoundingClientRect().left)/rail.clientWidth*max;grab=[e.target.id==='window'?'move':e.target.id==='leftGrip'?'l':e.target.id==='rightGrip'?'r':Math.abs(pos-lo)<Math.abs(pos-hi)?'l':'r',pos,lo,hi];rail.setPointerCapture(e.pointerId);rail.onpointermove(e)}
+ rail.onpointermove=e=>{if(!grab)return;const [k,p,a,b]=grab,n=Math.round((e.clientX-rail.getBoundingClientRect().left)/rail.clientWidth*max)
+ if(k==='move')return slide(Math.round(n-p),a,b)
+ if(k==='l')lo=Math.max(0,Math.min(hi,n));else hi=Math.min(max,Math.max(lo,n));update()}
+ rail.onlostpointercapture=()=>grab=null
+ rail.onwheel=e=>{if(e.ctrlKey||hi-lo===max)return;e.preventDefault();slide(Math.sign(e.deltaY||e.deltaX)*Math.max(1,Math.round((hi-lo)/30)))}
+ function years(n){let d=new Date(start+n*day);return d}
+ $('all').onclick=()=>{lo=0;hi=max;update()}
+ $('ten').onclick=()=>{let d=years(max);d.setUTCFullYear(d.getUTCFullYear()-10);lo=(d-start)/day;hi=max;update()}
+ for(const [k,n] of [['earlier',-1],['later',1]])$(k).onclick=()=>{let d=years(lo);d.setUTCFullYear(d.getUTCFullYear()+n);slide((d-start)/day-lo)}
+ $('filter').oninput=update;$('clear').onclick=()=>{$('filter').value='';update()};$('fit').onclick=()=>{fit();show(filtered)}
+ fit();paint()
+ const ro=new ResizeObserver(()=>{if(box.isConnected)fit()});ro.observe(box);cleanup=()=>ro.disconnect()
+ fetch('https://raw.githubusercontent.com/joramvanloenen/TRACE/main/public-index.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(data=>{
+ if(!box.isConnected)return
+ rows=data.rows.filter(r=>r.date>=iso(0)&&r.date<=today&&r.path.startsWith('/vermist/'))
+ $('source').textContent='Politie.nl · bijgewerkt '+fmt(data.updated)+' · '+data.total+' openbare oproepen vóór datumfilter'
+ paint()
+ }).catch(()=>{if(box.isConnected)$('source').textContent='Landelijke index niet beschikbaar. Alleen de drie uitgewerkte dossiers zijn geladen.'})
+}
+
 $('search').oninput=list;window.onhashchange=select;select()
 </script></html>
