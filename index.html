@@ -1,0 +1,69 @@
+<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><title>TRACE · Nederlandse vermissingen</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4ef;color:#192f34;font:15px/1.5 system-ui}header,nav,.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header{background:#102e33;color:white;padding:18px 5%}header strong{letter-spacing:5px;font-size:21px}header a{color:#bcf4de;margin-left:auto}main{display:grid;grid-template-columns:270px 1fr;gap:4vw;max-width:1390px;padding:38px 5%;margin:auto}aside,article,section{min-width:0}small,label{display:block;color:#546c6e;font-size:13px}b,time{font:600 12px monospace;letter-spacing:1px;color:#0c7267;text-transform:uppercase}input,button,textarea,select{font:inherit;color:inherit;background:white;border:1px solid #cdd7d4;border-radius:7px;padding:10px;max-width:100%}input,textarea{width:100%;margin:7px 0}button{cursor:pointer}button:hover,a:hover{color:#b34a22}a{color:#09695e;text-underline-offset:4px}aside button{display:block;text-align:left;width:100%;margin:8px 0;padding:16px;font-weight:650}aside small{font-weight:400;margin-top:5px}button.active{background:#144749;color:white}button.active small{color:#c4e6df}h1{font:normal clamp(34px,4vw,60px)/1.08 Georgia;margin:12px 0;letter-spacing:-1.5px}h2{font-size:19px;margin:0 0 15px}nav{margin:24px 0;gap:3px;border-bottom:1px solid #cad4d0}nav button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;font-weight:600}nav .on{border-color:#087a69;color:#07695e}.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:18px}section{padding:22px;border-radius:12px;background:white;border:1px solid #dde3de;margin-bottom:16px}p{margin:8px 0 15px}.event{border-left:2px solid #b5d8ce;padding:0 0 22px 20px;position:relative}.event:before{content:'';position:absolute;left:-6px;top:6px;border-radius:100%;background:#108372;width:10px;height:10px}.event:last-child{padding-bottom:0}.event a,aside a{font-size:13px}.hint{background:#fff1d9;border-color:#ecdab5}.hint b{color:#925016}iframe{width:100%;height:220px;border:none;border-radius:7px}.links a{display:block;border-top:1px solid #ddd;padding:12px 0}footer{margin-top:22px;color:#55696a;font-size:13px}textarea{min-height:180px}.row label{flex:1;min-width:135px}#list{margin-bottom:20px}
+@media(max-width:950px){.grid{display:block}main{grid-template-columns:220px 1fr}}@media(max-width:690px){main{display:block;padding:18px 4%}aside{margin-bottom:24px}#list{display:flex;overflow:auto;gap:6px;margin:0}aside button{min-width:180px;padding:10px}header span{display:none}header a{font-size:12px}nav button{padding:9px 6px;font-size:14px}section{padding:16px}}
+</style>
+<header><svg width="35" height="35" viewBox="0 0 40 40" fill="none" stroke="#80e9c7" stroke-width="3"><circle cx="20" cy="20" r="15" stroke-dasharray="17 6.56"/><path d="M20 0v12M20 28v12M0 20h12M28 20h12"/><circle cx="20" cy="20" r="3"/></svg><strong>TRACE</strong><span>Historische vermissingen</span><a href="https://www.politie.nl/vermist" target="_blank" rel="noopener">Alle politiezaken ↗</a></header>
+<main><aside><b>Dossiers / 03</b><input type="search" id="search" placeholder="Naam, plaats of jaar" aria-label="Zoek dossier"><div id="list"></div><small>Handmatige selectie · 10+ jaar<br>Broncontrole 30 december 2026</small></aside>
+<article><div id="title"></div><nav id="tabs"></nav><div id="panel"></div><footer>TRACE is onafhankelijk. Controleer altijd de actuele politieoproep. Deel aanwijzingen rechtstreeks met de politie. Benader geen betrokkenen en publiceer geen vermoedens.</footer></article></main>
+<script>
+const police='https://www.politie.nl/',cases=[
+{name:'Tanja Groen',town:'Maastricht',date:'1993-08-31',path:'1993/augustus/05240600',xy:[5.69,50.85],fact:'Tanja verdween rond middernacht toen ze vanuit Maastricht naar Gronsveld fietste.',events:[
+['2021','Na een nieuwe campagne kreeg de politie ongeveer duizend tips. Binnen het jaar kwam er geen doorbraak.','Politie en OM',police+'nieuws/2026/mei/11/10-politie-en-openbaar-ministerie-ronden-onderzoek-vermiste-studente-tanja-groen-af.html'],
+['11 mei 2026','Politie en OM melden dat ze het onderzoek hebben afgerond. Tanja is niet gevonden. De reconstructie noemt een feest bij Circumflex en de nacht van 31 augustus op 1 september.','Politie en OM',null]],
+hint:'De overzichtslijst vermeldde 30 augustus, de persoonskaart 31 augustus. Controleer bij nachtbeelden ook 1 september. Een datumverschil is op zichzelf geen nieuwe waarneming.',extra:police+'vermist?page=9&subject=vermiste-volwassenen',term:'Circumflex'},
+{name:'Willeke Dost',town:'Koekange',date:'1992-01-15',path:'1992/januari/99030002',xy:[6.32,52.7],fact:'De politie beschrijft de verdwijning als verdacht. De verouderingsfoto uit 2004 toont hoe Willeke er op 27-jarige leeftijd uit zou kunnen zien.',events:[['Mei 2004','Het Landelijk Team Kindermoord bekeek het dossier na twaalf jaar opnieuw. De NOS beschrijft deze stap in een terugblik.','NOS · chronologie','https://nos.nl/artikel/162631-overzicht-zaak-willeke-dost']],hint:'Houd de verouderingsfoto apart van foto’s uit 1992. Zoek in regionale collecties op Koekange en controleer de opnamedatum.',term:'dorpsfilm'},
+{name:'Germa van den Boom',town:'Nieuwendijk',date:'1984-07-28',path:'1984/juli/02200027',xy:[4.92,51.77],fact:'Germa was 19 toen ze na een avond uit verdween. Dat weekend was ze alleen thuis in Nieuwendijk.',events:[['10 oktober 2023','De politie doorzocht een tuin in Nieuwendijk. De zoekactie eindigde zonder vondsten die van belang waren voor deze zaak.','Politie · resultaat zoekactie',police+'nieuws/2023/oktober/10/08-geen-relevante-vondsten-tijdens-zoekactie-in-nieuwendijk.html']],hint:'Neem bij een bericht over de start van een zoekactie ook het eindbericht op. Hier verschenen beide op dezelfde dag. Gebruik Noord-Brabant om gelijknamige plaatsen uit te sluiten.',term:'Noord-Brabant'}
+]
+const $=id=>document.getElementById(id),link=(url,label)=>'<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+label+' ↗</a>',fmt=d=>new Date(d+'T12:00Z').toLocaleDateString('nl-NL',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric'}),enc=encodeURIComponent
+let c,tab=0,url,id
+function list(){
+ const q=$('search').value.toLowerCase().trim()
+ $('list').replaceChildren()
+ cases.forEach(x=>{
+ if(!(x.name+' '+x.town+' '+x.date+' '+x.path).toLowerCase().includes(q))return
+ const el=document.createElement('button')
+ el.className=x===c?'active':''
+ el.innerHTML=x.name+'<small>'+x.town+' · '+x.date.slice(0,4)+'</small>'
+ el.onclick=()=>{location.hash=x.path.split('/').pop();if(x===c)render(0)}
+ $('list').append(el)
+ })
+ if(!$('list').childElementCount)$('list').textContent='Geen dossier in deze selectie.'
+}
+function select(){
+ c=cases.find(x=>x.path.split('/').pop()===location.hash.slice(1))||cases[0]
+ id=c.path.split('/').pop();url=police+'vermist/vermiste-volwassenen/'+c.path
+ $('title').innerHTML='<b>Zaak '+id+'</b><h1>'+c.name+'</h1>'+c.town+' &nbsp; · &nbsp; '+fmt(c.date)+' &nbsp; · &nbsp; '+link(url,'Tip via politie')
+ list();render(0)
+}
+function render(n){
+ tab=n
+ $('tabs').innerHTML=['Overzicht','Archief zoeken','Notities'].map((s,i)=>'<button class="'+(i===n?'on':'')+'">'+s+'</button>').join('')
+ Array.from($('tabs').children).forEach((el,i)=>el.onclick=()=>render(i))
+ const p=$('panel'),[x,y]=c.xy
+ if(!n){
+ const rows=[[fmt(c.date),c.fact,'Politie · persoonskaart',url],...c.events]
+ p.innerHTML='<div class="grid"><div><section><h2>Tijdlijn & bronnen</h2>'+rows.map(([d,f,s,u])=>'<div class="event"><time>'+d+'</time><p>'+f+'</p>'+link(u||c.events[0][3],s)+'</div>').join('')+'</section><button class="active" id="go">Zoek in archieven →</button></div><div><section><h2>'+c.town+'</h2><iframe title="Omgeving van '+c.town+'" src="https://www.openstreetmap.org/export/embed.html?bbox='+[x-.06,y-.035,x+.06,y+.035].join(',')+'&amp;layer=mapnik"></iframe><small>Huidige kaart · plaatsindicatie, geen vindplaats</small>'+link('https://www.openstreetmap.org/#map=13/'+y+'/'+x,'Grotere kaart')+'</section><section class="hint"><b>Onderzoekstip</b><p>'+c.hint+'</p>'+(c.extra?link(c.extra,'Politielijst · volgorde kan wijzigen'):'')+'</section></div></div>'
+ $('go').onclick=()=>render(1)
+ }else if(n===1){
+ p.innerHTML='<section><h2>Zoek naar opnamen uit de omgeving</h2><div class="row"><label>Plaats<input id="town"></label><label>Extra zoekterm<input id="term"></label></div><div class="row"><label>Vanaf<input type="date" id="from"></label><label>Tot en met<input type="date" id="to"></label></div><div id="results" class="links"></div></section><small>Zoeklinks openen externe diensten. Datums zijn zoekwoorden. Controleer opname- en publicatiedatum afzonderlijk. TRACE heeft geen toegang tot besloten camerabeelden.</small>'
+ $('town').value=c.town;$('term').placeholder=c.term;$('from').value=c.date;$('to').value=new Date(Date.parse(c.date)+86400000).toISOString().slice(0,10)
+ p.querySelectorAll('input').forEach(el=>el.oninput=queries);queries()
+ }else{
+ p.innerHTML='<section><h2>Onderzoeksnotities</h2><small>Alleen in deze browser, ongecodeerd. Bewaar hier geen gevoelige gegevens.</small><textarea aria-label="Notities" id="notes" placeholder="Bron-URL, opnamedatum, tijdcode, wat is zichtbaar en wat blijft onzeker?"></textarea><div class="row"><button id="save">Exporteer dossier (.txt)</button><small id="state"></small></div></section>'
+ const key='trace.notes.'+id,a=$('notes')
+ try{a.value=localStorage.getItem(key)||''}catch{$('state').textContent='Opslag niet beschikbaar'}
+ a.oninput=()=>{try{localStorage.setItem(key,a.value);$('state').textContent='Lokaal opgeslagen'}catch{$('state').textContent='Opslaan mislukt'}}
+ $('save').onclick=()=>{
+ const el=document.createElement('a')
+ el.href=URL.createObjectURL(new Blob([[c.name,id,c.town,c.date,c.fact,url,...c.events.map(e=>e.join(' ')+' '+(e[3]?'':c.events[0][3])),'Eigen notities · ongeverifieerd',a.value].join('\n\n')],{type:'text/plain'}));el.download='TRACE-'+id+'.txt';el.click();setTimeout(()=>URL.revokeObjectURL(el.href),5000)}
+ }
+}
+function queries(){
+ const a=$('from').value,z=$('to').value,q=$('town').value.trim()+' '+$('term').value.trim(),r=$('results'),days=(Date.parse(z)-Date.parse(a))/86400000
+ if(!q.trim()||!Number.isInteger(days)||days<0||days>6){r.textContent='Vul een zoekterm en een periode van één tot zeven dagen in.';return}
+ const dates=Array.from({length:days+1},(_,i)=>'"'+fmt(new Date(Date.parse(a)+86400000*i).toISOString().slice(0,10))+'"').join(' OR '),full=q+' ('+dates+')',year=q+' '+a.slice(0,4),google='https://www.google.com/search?q='
+ r.innerHTML=link(google+enc(full+' (foto OR film OR evenement)'),'Foto’s en evenementen · geselecteerde dagen')+link(google+enc('site:delpher.nl '+full),'Delpher via Google · geselecteerde dagen')+link('https://archive.org/search?query='+enc(q+' AND date:['+a+' TO '+z+']'),'Internet Archive · datumbereik')+link('https://www.youtube.com/results?search_query='+enc(year+' amateurfilm'),'YouTube · startjaar')+link('https://www.flickr.com/search/?text='+enc(year),'Flickr · startjaar')+link(google+enc('site:beeldengeluid.nl '+year),'Beeld & Geluid via Google · startjaar')+link(google+enc('"'+c.name+'" site:politie.nl/nieuws'),'Politieberichten · alle jaren')
+}
+$('search').oninput=list;window.onhashchange=select;select()
+</script></html>
