@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "total": 279,
  "parsed": 279,
  "rows": [
   {
-   "path": "/vermist/vermiste-volwassenen/2026/december/pl1100-2026317430",
-   "name": "Linda",
-   "town": "Alkmaar",
-   "date": "2026-12-27",
+   "path": "/vermist/vermiste-kinderen/2026/december/2026364582",
+   "name": "Daniel",
+   "town": "Tilburg",
+   "date": "2026-12-29",
    "xy": [
-    4.751,
-    52.636
+    5.045,
+    51.573
    ]
   },
   {
@@ -2476,10 +2476,10 @@
    "xy": null
   },
   {
-   "path": "/vermist/vermiste-volwassenen/2003/april/03090156",
-   "name": "Xiao-Bing Wang",
+   "path": "/vermist/vermiste-volwassenen/2001/mei/06090733",
+   "name": "Reis Dos Santos",
    "town": "Utrecht",
-   "date": "2003-04-05",
+   "date": "2001-05-01",
    "xy": [
     5.095,
     52.089
@@ -2493,23 +2493,13 @@
    "xy": null
   },
   {
-   "path": "/vermist/vermiste-volwassenen/2001/mei/06090733",
-   "name": "Reis Dos Santos",
+   "path": "/vermist/vermiste-volwassenen/2003/april/03090156",
+   "name": "Xiao-Bing Wang",
    "town": "Utrecht",
-   "date": "2001-05-01",
+   "date": "2003-04-05",
    "xy": [
     5.095,
     52.089
-   ]
-  },
-  {
-   "path": "/vermist/vermiste-volwassenen/2001/december/02140034",
-   "name": "Wendy Whitehead",
-   "town": "Hilversum",
-   "date": "2001-12-26",
-   "xy": [
-    5.168,
-    52.223
    ]
   },
   {
@@ -2523,13 +2513,13 @@
    ]
   },
   {
-   "path": "/vermist/vermiste-volwassenen/1989/september/03140167",
-   "name": "Harmina Gulien",
-   "town": "Weesp",
-   "date": "1989-09-29",
+   "path": "/vermist/vermiste-volwassenen/2001/december/02140034",
+   "name": "Wendy Whitehead",
+   "town": "Hilversum",
+   "date": "2001-12-26",
    "xy": [
-    5.058,
-    52.303
+    5.168,
+    52.223
    ]
   },
   {
@@ -2550,6 +2540,16 @@
    "xy": [
     5.008,
     52.102
+   ]
+  },
+  {
+   "path": "/vermist/vermiste-volwassenen/1989/september/03140167",
+   "name": "Harmina Gulien",
+   "town": "Weesp",
+   "date": "1989-09-29",
+   "xy": [
+    5.058,
+    52.303
    ]
   },
   {
